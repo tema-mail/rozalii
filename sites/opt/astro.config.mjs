@@ -15,5 +15,6 @@ export default defineConfig({
   vite: {
     resolve: { alias: { '@shared': fileURLToPath(new URL('../shared', import.meta.url)) } },
     server: { fs: { allow: ['..'] } },
+    define: { 'import.meta.env.PUBLIC_KIND': JSON.stringify('opt') },
   },
 });
