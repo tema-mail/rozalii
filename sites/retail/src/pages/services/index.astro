@@ -1,0 +1,29 @@
+---
+import InfoPage from '@shared/components/InfoPage.astro';
+import { R, SERVICES } from '@shared/lib/site';
+import { u, pic } from '@shared/lib/url';
+---
+<InfoPage
+  title="Ритуальные услуги: траурные ленты, доставка и возложение венков, оформление зала | Розалии"
+  description="Траурные ленты с надписью, доставка венков к месту прощания, возложение к памятной дате с фотоотчётом и оформление зала прощания. Сергиев Посад и Московская область."
+  h1="Дополнительные услуги"
+  lead="Помимо изготовления венков, корзин и композиций: печатаем траурные ленты, доставляем заказы к месту прощания, выполняем возложение к памятным датам и оформляем залы для церемонии."
+  img="/img/s/uslugi" imgAlt="Ритуальные венки и корзины на месте прощания"
+  crumbs={[{ name: 'Главная', href: '/' }, { name: 'Услуги', href: R.services }]}
+  buttons={[['Смотреть каталог', u(R.catalog)], ['Оставить заявку', '#zayavka']]}
+  stepsTitle="Можно заказать одним заказом"
+  steps={[['Венок или корзина', 'Выберите в каталоге или закажите по фото.'], ['Траурная лента', 'С вашим текстом, цвет на выбор.'], ['Доставка', 'К месту прощания или на кладбище.'], ['Размещение или возложение', 'Установим на месте.'], ['Фотоотчёт', 'Пришлём после выполнения.']]}
+  cta={{ title: 'Расскажите, что нужно', text: 'Траурная лента, доставка, возложение или оформление зала – согласуем детали, назовём стоимость и время.', kind: 'service' }}>
+  <Fragment slot="after">
+    <section class="section">
+      <div class="wrap cards">
+        {SERVICES.map((s) => (
+          <a class="tile" href={u(`${R.services}${s.slug}/`)}>
+            <img src={pic(s.img, 800)} alt={s.name} width="400" height="300" loading="lazy" style="object-fit:cover;padding:0" />
+            <span class="tile__name" style="flex-direction:column;align-items:flex-start;gap:6px">{s.name}<span class="muted" style="font-weight:400;font-size:14px">{s.text}</span></span>
+          </a>
+        ))}
+      </div>
+    </section>
+  </Fragment>
+</InfoPage>

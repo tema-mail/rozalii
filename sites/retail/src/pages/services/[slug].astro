@@ -1,0 +1,26 @@
+---
+import InfoPage from '@shared/components/InfoPage.astro';
+import { R, SERVICES } from '@shared/lib/site';
+import { SERVICE_PAGES } from '@shared/data/services';
+import { u, pic } from '@shared/lib/url';
+
+export function getStaticPaths() {
+  return SERVICES.map((s) => ({ params: { slug: s.slug }, props: { slug: s.slug, name: s.name } }));
+}
+const { slug, name } = Astro.props;
+const s = SERVICE_PAGES[slug];
+const service = { '@context': 'https://schema.org', '@type': 'Service', name: s.h1, serviceType: name, provider: { '@type': 'Organization', name: 'Розалии' },
+  areaServed: ['Сергиев Посад', 'Московская область'], url: new URL(`${R.services}${slug}/`, Astro.site).href };
+---
+<InfoPage title={s.title} description={s.descr} h1={s.h1} lead={s.lead} img={`/img/s/${s.hero}`}
+  crumbs={[{ name: 'Главная', href: '/' }, { name: 'Услуги', href: R.services }, { name, href: `${R.services}${slug}/` }]}
+  buttons={[[s.cta, '#zayavka'], ['Смотреть каталог', u(R.catalog)]]}
+  cardsTitle={s.cardsTitle} cards={s.cards} steps={s.steps} faq={s.faq} ld={[service]}
+  cta={{ title: s.cta, text: 'Оставьте заявку – уточним детали, назовём стоимость и время. Принимаем заявки круглосуточно.', kind: 'service', button: s.cta }}>
+  {s.extra && (
+    <div class="cta" style="background:var(--cream);color:var(--ink)">
+      <div><h2>{s.extra.title}</h2><p>{s.extra.text}</p><a class="btn" href={u('/services/mourning-ribbons/')}>Подробнее о лентах</a></div>
+      <img src={pic(`/img/s/${s.extra.img}`, 800)} alt={s.extra.title} width="560" height="400" loading="lazy" style="border-radius:var(--radius)" />
+    </div>
+  )}
+</InfoPage>

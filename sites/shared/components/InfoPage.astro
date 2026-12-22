@@ -1,0 +1,54 @@
+---
+// Информационная страница (услуга, доставка, город, о компании): шапка с фото, карточки, шаги, текст, FAQ, заявка.
+import Base from './Base.astro';
+import Blocks from './Blocks.astro';
+import { crumbsLd, faqLd } from '../lib/schema';
+import { pic } from '../lib/url';
+
+interface Props {
+  title: string; description: string; h1: string; lead: string; img?: string; imgAlt?: string;
+  crumbs: { name: string; href: string }[];
+  cardsTitle?: string; cards?: [string, string][];
+  stepsTitle?: string; steps?: [string, string][];
+  faq?: [string, string][];
+  cta?: { title: string; text: string; kind?: 'order' | 'opt' | 'price' | 'service' | 'question'; button?: string; links?: [string, string][] };
+  buttons?: [string, string][];
+  noindex?: boolean; ld?: object[];
+}
+const { title, description, h1, lead, img, imgAlt = h1, crumbs, cardsTitle, cards = [], stepsTitle = 'Как заказать', steps = [], faq = [], cta, buttons = [], noindex, ld = [] } = Astro.props;
+const n = (i: number) => String(i + 1).padStart(2, '0');
+---
+<Base title={title} description={description} noindex={noindex} ld={[crumbsLd(Astro.site, crumbs), ...(faq.length ? [faqLd(faq)] : []), ...ld]}>
+  <section class="hero">
+    <div class="wrap"><Blocks crumbs={crumbs} /></div>
+    <div class="wrap hero__grid" style="min-height:420px">
+      <div>
+        <h1>{h1}</h1>
+        <p class="lead">{lead}</p>
+        {buttons.length > 0 && <div class="btns" style="margin-top:26px">{buttons.map(([t, h], i) => <a class={i ? 'btn btn--ghost' : 'btn'} href={h}>{t}</a>)}</div>}
+      </div>
+      {img && <div class="hero__img"><img src={pic(img, 1600)} alt={imgAlt} width="800" height="560" fetchpriority="high" style="border-radius:var(--radius);mix-blend-mode:normal" /></div>}
+    </div>
+  </section>
+  {cards.length > 0 && (
+    <section class="section">
+      <div class="wrap">
+        {cardsTitle && <h2>{cardsTitle}</h2>}
+        <div class="cards" style="margin-top:24px">{cards.map(([t, d]) => <div class="card"><h3>{t}</h3><p set:html={d} /></div>)}</div>
+      </div>
+    </section>
+  )}
+  {steps.length > 0 && (
+    <section class="section section--cream">
+      <div class="wrap">
+        <h2>{stepsTitle}</h2>
+        <div class="cards" style="margin-top:24px">
+          {steps.map(([t, d], i) => <div class="card"><div class="card__ico" style="font:800 18px var(--head)">{n(i)}</div><h3>{t}</h3><p>{d}</p></div>)}
+        </div>
+      </div>
+    </section>
+  )}
+  <slot name="after" />
+  <section class="section" style="padding-bottom:0"><div class="wrap prose"><slot /></div></section>
+  <Blocks faq={faq} cta={cta} />
+</Base>
