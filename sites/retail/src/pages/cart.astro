@@ -1,0 +1,17 @@
+---
+// Корзина-заявка: состав, цвет, лента, количество и форма. Цен нет – стоимость называет менеджер. Служебная – noindex.
+import Base from '@shared/components/Base.astro';
+import Blocks from '@shared/components/Blocks.astro';
+import CartPage from '@shared/islands/CartPage.tsx';
+import { R } from '@shared/lib/site';
+---
+<Base title="Заявка на заказ – Розалии" description="Состав заявки на ритуальные венки, корзины и композиции." noindex>
+  <section class="page-head">
+    <div class="wrap">
+      <Blocks crumbs={[{ name: 'Главная', href: '/' }, { name: 'Заявка', href: R.cart }]} />
+      <h1>Ваша заявка</h1>
+      <p class="lead">Проверьте состав и оставьте телефон – перезвоним, подтвердим наличие, стоимость и доставку.</p>
+    </div>
+  </section>
+  <section class="section"><div class="wrap"><CartPage client:load /></div></section>
+</Base>

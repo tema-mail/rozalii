@@ -1,0 +1,19 @@
+---
+// После отправки формы: срок ответа и следующий шаг. Служебная – noindex.
+import Base from '@shared/components/Base.astro';
+import { R, SITE } from '@shared/lib/site';
+import { u } from '@shared/lib/url';
+---
+<Base title="Заявка отправлена – Розалии" description="Спасибо за заявку." noindex>
+  <section class="section">
+    <div class="wrap" style="max-width:760px;text-align:center">
+      <h1>Спасибо, заявка отправлена</h1>
+      <p class="lead">Мы перезвоним в ближайшее время, уточним детали, наличие и стоимость доставки. {SITE.hours}.</p>
+      <p>Если вопрос срочный – позвоните: <a class="link" href={SITE.phone.href}>{SITE.phone.text}</a></p>
+      <div class="btns" style="justify-content:center;margin-top:26px">
+        <a class="btn" href={u(R.catalog)}>Вернуться в каталог</a>
+        <a class="btn btn--ghost" href={u(R.services)}>Услуги</a>
+      </div>
+    </div>
+  </section>
+</Base>

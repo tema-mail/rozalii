@@ -1,0 +1,19 @@
+---
+// Страница не найдена: сервер отдаёт её с кодом 404 (Caddy handle_errors). Ведём в каталог и к контактам.
+import Base from '@shared/components/Base.astro';
+import { R, SECTIONS, SITE } from '@shared/lib/site';
+import { u } from '@shared/lib/url';
+---
+<Base title="Страница не найдена – Розалии" description="Такой страницы нет на сайте Розалии." noindex>
+  <section class="section">
+    <div class="wrap" style="max-width:760px;text-align:center">
+      <h1>Страница не найдена</h1>
+      <p class="lead">Возможно, адрес изменился: мы обновили сайт. Венки, корзины и композиции – в каталоге.</p>
+      <div class="btns" style="justify-content:center;margin-top:26px">
+        <a class="btn" href={u(R.catalog)}>Каталог</a>
+        {SECTIONS.map((s) => <a class="btn btn--ghost" href={u(`/catalog/${s.key}/`)}>{s.name}</a>)}
+      </div>
+      <p style="margin-top:26px">Не нашли нужное? Позвоните: <a class="link" href={SITE.phone.href}>{SITE.phone.text}</a> или посмотрите <a class="link" href={u(R.sitemap)}>карту сайта</a>.</p>
+    </div>
+  </section>
+</Base>
