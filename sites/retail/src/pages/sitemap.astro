@@ -1,0 +1,23 @@
+---
+// HTML-карта сайта – из того же списка, что sitemap.xml (shared/lib/pages.ts), плюс документы.
+import Base from '@shared/components/Base.astro';
+import Blocks from '@shared/components/Blocks.astro';
+import { R } from '@shared/lib/site';
+import { retailGroups, LEGAL_LINKS } from '@shared/lib/pages';
+import { u } from '@shared/lib/url';
+
+const groups = [...retailGroups(), { title: 'Документы', links: LEGAL_LINKS }];
+---
+<Base title="Карта сайта – Розалии" description="Все страницы сайта Розалии: каталог венков, корзин и композиций, услуги, доставка, контакты.">
+  <section class="page-head"><div class="wrap"><Blocks crumbs={[{ name: 'Главная', href: '/' }, { name: 'Карта сайта', href: R.sitemap }]} /><h1>Карта сайта</h1></div></section>
+  <section class="section">
+    <div class="wrap" style="columns:280px 3;column-gap:40px">
+      {groups.map((g) => (
+        <div style="break-inside:avoid;margin-bottom:28px">
+          <h2 style="font-size:20px">{g.title}</h2>
+          <ul style="list-style:none;padding:0;margin:10px 0 0">{g.links.map((l) => <li style="margin:6px 0"><a class="link" href={u(l.href)}>{l.name}</a></li>)}</ul>
+        </div>
+      ))}
+    </div>
+  </section>
+</Base>
