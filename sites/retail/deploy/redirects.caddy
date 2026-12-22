@@ -1,0 +1,109 @@
+# 301 со старых адресов Тильды – собрано scripts/build-redirects.py, руками не править.
+
+@old1 path /catalog/ritual_wreaths /catalog/ritual_wreaths/
+redir @old1 /catalog/funeral-wreaths/ 301
+@old2 path /catalog/ritual_baskets /catalog/ritual_baskets/
+redir @old2 /catalog/funeral-baskets/ 301
+@old3 path /catalog/pot /catalog/pot/
+redir @old3 /catalog/potted-arrangements/ 301
+@old4 path /catalog/compositions /catalog/compositions/
+redir @old4 /catalog/ 301
+@old5 path /additional_services /additional_services/
+redir @old5 /services/ 301
+@old6 path /additional_services/to_the_place_of_farewell /additional_services/to_the_place_of_farewell/
+redir @old6 /services/delivery-to-farewell/ 301
+@old7 path /additional_services/the_memorable_date /additional_services/the_memorable_date/
+redir @old7 /services/memorial-date/ 301
+@old8 path /additional_services/farewell_hall /additional_services/farewell_hall/
+redir @old8 /services/farewell-hall/ 301
+@old9 path /corparate /corparate/
+redir @old9 https://opt.rozalii.ru/ 301
+@old10 path /deliveri /deliveri/
+redir @old10 /delivery/ 301
+@old11 path /contact /contact/
+redir @old11 /contacts/ 301
+@old12 path /policy /policy/
+redir @old12 /privacy-policy/ 301
+@old13 path /agreement /agreement/
+redir @old13 /user-agreement/ 301
+@old14 path /thankpage /thankpage/
+redir @old14 /thank-you/ 301
+redir /page231453409.html / 301
+redir /page231454909.html / 301
+redir /sitemap-store.xml /sitemap.xml 301
+
+# товары: …/tproduct/<uid>-<что угодно> под любым разделом; неизвестный uid – в каталог
+@tproduct path_regexp tp ^/(?:[^?]*/)?tproduct/(\d+)
+map {re.tp.1} {tp_new} {
+	893485335523 /catalog/potted-arrangements/arrangement-01/
+	806062424243 /catalog/potted-arrangements/arrangement-02/
+	243753903473 /catalog/potted-arrangements/arrangement-03/
+	400756739713 /catalog/funeral-baskets/basket-01/
+	393078372883 /catalog/funeral-baskets/basket-02/
+	779948694463 /catalog/funeral-baskets/basket-03/
+	858759090423 /catalog/funeral-baskets/basket-04/
+	558290938043 /catalog/funeral-baskets/basket-05/
+	318126349383 /catalog/funeral-baskets/basket-06/
+	354885413983 /catalog/funeral-baskets/basket-07/
+	246708027253 /catalog/funeral-baskets/basket-08/
+	676595958013 /catalog/funeral-wreaths/wreath-elite-140-cm-01/
+	439531332053 /catalog/funeral-wreaths/wreath-elite-140-cm-02/
+	683584542043 /catalog/funeral-wreaths/wreath-elite-140-cm-03/
+	948023388093 /catalog/funeral-wreaths/wreath-elite-140-cm-04/
+	421342824183 /catalog/funeral-wreaths/wreath-elite-140-cm-05/
+	818098962463 /catalog/funeral-wreaths/wreath-elite-140-cm-06/
+	924045230643 /catalog/funeral-wreaths/wreath-elite-140-cm-07/
+	616749233613 /catalog/funeral-wreaths/wreath-elite-140-cm-08/
+	140984189463 /catalog/funeral-wreaths/wreath-elite-140-cm-09/
+	363646447713 /catalog/funeral-wreaths/florentsiya-elite-140-cm/
+	778066232073 /catalog/funeral-wreaths/wreath-110-cm-01/
+	683702384973 /catalog/funeral-wreaths/amur-110-cm/
+	519006791653 /catalog/funeral-wreaths/diagonal-110-cm/
+	446133019823 /catalog/funeral-wreaths/wreath-110-cm-04/
+	770211024963 /catalog/funeral-wreaths/wreath-110-cm-05/
+	573369476743 /catalog/funeral-wreaths/wreath-110-cm-06/
+	291331091803 /catalog/funeral-wreaths/wreath-110-cm-07/
+	466638561093 /catalog/funeral-wreaths/wreath-110-cm-08/
+	847450288093 /catalog/funeral-wreaths/wreath-110-cm-09/
+	744855633563 /catalog/funeral-wreaths/wreath-110-cm-10/
+	334054129253 /catalog/funeral-wreaths/liliya-110-cm/
+	781760509943 /catalog/funeral-wreaths/luch-110-cm/
+	636559134473 /catalog/funeral-wreaths/wreath-110-cm-13/
+	635692062583 /catalog/funeral-wreaths/wreath-110-cm-14/
+	117630952853 /catalog/funeral-wreaths/wreath-110-cm-15/
+	192914144583 /catalog/funeral-wreaths/siren-110-cm/
+	850770617843 /catalog/funeral-wreaths/verona-110-cm/
+	403438239123 /catalog/funeral-wreaths/kaplya-110-cm/
+	734060460463 /catalog/funeral-wreaths/nezhnost-110-cm/
+	804428191953 /catalog/funeral-wreaths/pamyat-110-cm/
+	342716842773 /catalog/funeral-wreaths/provans-110-cm/
+	572262236833 /catalog/funeral-wreaths/elegiya-110-cm/
+	411454310953 /catalog/funeral-wreaths/wreath-110-cm-23/
+	832743454933 /catalog/funeral-wreaths/wreath-110-cm-24/
+	922138369853 /catalog/funeral-wreaths/wreath-110-cm-25/
+	342344192333 /catalog/funeral-wreaths/amur-90-cm/
+	823238585333 /catalog/funeral-wreaths/diagonal-90-cm/
+	268101753333 /catalog/funeral-wreaths/wreath-90-cm-03/
+	549709676523 /catalog/funeral-wreaths/wreath-90-cm-04/
+	140323239003 /catalog/funeral-wreaths/wreath-90-cm-05/
+	692166336323 /catalog/funeral-wreaths/wreath-90-cm-06/
+	718126351993 /catalog/funeral-wreaths/wreath-90-cm-07/
+	187793060513 /catalog/funeral-wreaths/wreath-90-cm-08/
+	745703507863 /catalog/funeral-wreaths/wreath-90-cm-09/
+	479745558153 /catalog/funeral-wreaths/wreath-125-cm-01/
+	493611219543 /catalog/funeral-wreaths/wreath-125-cm-02/
+	869014373103 /catalog/funeral-wreaths/wreath-125-cm-03/
+	109483081453 /catalog/funeral-wreaths/wreath-125-cm-04/
+	807048204553 /catalog/funeral-wreaths/wreath-125-cm-05/
+	814619078003 /catalog/funeral-wreaths/wreath-125-cm-06/
+	286289508743 /catalog/funeral-wreaths/wreath-125-cm-07/
+	658410559203 /catalog/funeral-wreaths/wreath-125-cm-08/
+	436273345343 /catalog/funeral-wreaths/wreath-125-cm-09/
+	361598492293 /catalog/funeral-wreaths/pamyat-125-cm/
+	429021369293 /catalog/funeral-wreaths/serdtse-125-cm/
+	533013343503 /catalog/funeral-wreaths/wreath-140-cm-custom-01/
+	733204135013 /catalog/funeral-wreaths/wreath-140-cm-custom-02/
+	595126867683 /catalog/funeral-wreaths/wreath-140-cm-custom-03/
+	default /catalog/
+}
+redir @tproduct {tp_new} 301
