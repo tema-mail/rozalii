@@ -1,0 +1,31 @@
+---
+// Контакты опта: те же телефоны и адреса, что у розницы (shared/lib/site.ts), упор на заявку оптовика.
+import InfoPage from '@shared/components/InfoPage.astro';
+import { O, SITE, RETAIL_URL } from '@shared/lib/site';
+import { orgLd } from '@shared/lib/schema';
+import { u } from '@shared/lib/url';
+const map = (a: string) => `https://yandex.ru/maps/?text=${encodeURIComponent(a)}`;
+---
+<InfoPage title="Контакты оптового отдела Розалии – ритуальные венки оптом"
+  description="Телефоны, почта и адрес производства Розалии в Сергиево-Посадском округе: оптовый прайс, условия поставки, отгрузка партий."
+  h1="Контакты оптового отдела"
+  lead="Позвоните или оставьте заявку – пришлём оптовый прайс, подберём ассортимент и рассчитаем доставку партии."
+  img="/img/s/kontakty" imgAlt="Контакты Розалии"
+  crumbs={[{ name: 'Главная', href: '/' }, { name: 'Контакты', href: O.contacts }]}
+  buttons={[['Позвонить', SITE.phone.href], ['Получить прайс', u(O.request)]]}
+  ld={[orgLd(new URL(O.contacts, Astro.site).href, true)]}
+  cta={{ title: 'Получить оптовый прайс', text: `${SITE.hours}. Ответим и пришлём актуальные условия.`, kind: 'price', button: 'Получить прайс' }}>
+  <Fragment slot="after">
+    <section class="section">
+      <div class="wrap">
+        <div class="cards">
+          <div class="card"><h3>Телефоны</h3>{SITE.phones.map((p) => <p><a class="link" href={p.href}>{p.text}</a></p>)}</div>
+          <div class="card"><h3>Почта</h3><p><a class="link" href={`mailto:${SITE.email}`}>{SITE.email}</a></p><h3 style="margin-top:16px">Часы работы</h3><p>{SITE.hours}</p></div>
+          <div class="card"><h3>Производство и самовывоз</h3><p>{SITE.address}</p><p class="mut">Перед приездом позвоните – подтвердим готовность партии.</p>
+            <p><a class="link" href={map(SITE.address)} target="_blank" rel="noopener">Открыть на Яндекс Картах</a></p></div>
+          <div class="card"><h3>Розничный сайт</h3><p>Венки для частных заказчиков, доставка к месту прощания и возложение.</p><p><a class="link" href={RETAIL_URL}>rozalii.ru</a></p></div>
+        </div>
+      </div>
+    </section>
+  </Fragment>
+</InfoPage>

@@ -1,0 +1,26 @@
+---
+// Запрос прайса и заказ партии: одна форма (kind=price), уходит в приёмник заявок с каналом «опт». Служебная – noindex.
+import Base from '@shared/components/Base.astro';
+import Blocks from '@shared/components/Blocks.astro';
+import LeadForm from '@shared/islands/LeadForm.tsx';
+import { O, SITE } from '@shared/lib/site';
+import { u } from '@shared/lib/url';
+---
+<Base title="Запросить оптовый прайс – Розалии" description="Заявка на оптовый прайс и поставку ритуальных венков, корзин и композиций." noindex>
+  <section class="page-head"><div class="wrap">
+    <Blocks crumbs={[{ name: 'Главная', href: '/' }, { name: 'Запрос прайса', href: O.request }]} />
+    <h1>Запросить оптовый прайс</h1>
+    <p class="lead">Укажите, какая продукция и какой объём нужны, и город доставки – пришлём цены, сроки и стоимость доставки.</p>
+  </div></section>
+  <section class="section">
+    <div class="wrap hero__grid" style="align-items:start">
+      <div class="card"><LeadForm client:load kind="price" button="Получить прайс" placeholder="Что нужно, примерный объём, город" /></div>
+      <div class="prose">
+        <h2>Что будет дальше</h2>
+        <p>Менеджер перезвонит, уточнит ассортимент и пришлёт актуальный прайс. {SITE.hours}.</p>
+        <p>Срочно – звоните: <a class="link" href={SITE.phone.href}>{SITE.phone.text}</a></p>
+        <p><a class="link" href={u(O.catalog)}>Смотреть оптовый каталог</a> · <a class="link" href={u(O.cooperation)}>Условия сотрудничества</a></p>
+      </div>
+    </div>
+  </section>
+</Base>

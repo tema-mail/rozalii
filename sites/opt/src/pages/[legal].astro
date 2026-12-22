@@ -1,0 +1,19 @@
+---
+// Документы опта: политика и согласие – общий текст розницы с адресом оптового сайта.
+import LegalPage from '@shared/components/LegalPage.astro';
+import { O, OPT_URL } from '@shared/lib/site';
+import policy from '@shared/data/legal/policy.txt?raw';
+import consent from '@shared/data/legal/consent.txt?raw';
+
+export function getStaticPaths() {
+  const site = (t: string) => t.replaceAll('https://rozalii.ru', OPT_URL);
+  return [
+    { href: O.policy, text: site(policy), title: 'Политика конфиденциальности – Розалии, опт',
+      description: 'Политика конфиденциальности оптового сайта Розалии: какие данные собираются при заявке, для чего используются и как защищаются.' },
+    { href: O.consent, text: site(consent), title: 'Согласие на обработку персональных данных – Розалии, опт',
+      description: 'Согласие на обработку персональных данных при отправке заявки на оптовом сайте Розалии.' },
+  ].map((d) => ({ params: { legal: d.href.replaceAll('/', '') }, props: d }));
+}
+const d = Astro.props;
+---
+<LegalPage text={d.text} href={d.href} title={d.title} description={d.description} />
