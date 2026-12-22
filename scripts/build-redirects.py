@@ -8,6 +8,9 @@ import json, pathlib, sys
 ROOT = pathlib.Path(__file__).resolve().parent.parent
 OPT = 'https://opt.rozalii.ru/'
 PAGES = {  # старый путь Тильды → новый (таблица 301 карты 2027)
+    '/catalog': '/catalog/',
+    '/delivery': '/delivery/',
+    '/about': '/about/',
     '/catalog/ritual_wreaths': '/catalog/funeral-wreaths/',
     '/catalog/ritual_baskets': '/catalog/funeral-baskets/',
     '/catalog/pot': '/catalog/potted-arrangements/',
@@ -31,7 +34,8 @@ def build():
     goods = json.loads((ROOT / 'docs/karta-2027-tovary.json').read_text(encoding='utf-8'))
     out = ['# 301 со старых адресов Тильды – собрано scripts/build-redirects.py, руками не править.', '']
     for i, (old, new) in enumerate(PAGES.items(), 1):
-        paths = [old] + ([old + '/'] if not old.endswith(('.html', '.xml')) else [])
+        paths = [old] + ([old + '/'] if not old.endswith(('.html', '.xml')) and old + '/' != new else [])
+        assert new not in paths, f'петля 301: {old} → {new}'
         out.append(f'redir {" ".join(paths)} {new} 301' if len(paths) == 1 else
                    f'@old{i} path {" ".join(paths)}\nredir @old{i} {new} 301')
     out += ['', '# товары: …/tproduct/<uid>-<что угодно> под любым разделом; неизвестный uid – в каталог',

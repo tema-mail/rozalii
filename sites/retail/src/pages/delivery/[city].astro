@@ -12,10 +12,14 @@ export function getStaticPaths() {
 }
 const { slug, name } = Astro.props;
 const c = CITY_PAGES[slug];
+if (!c) throw new Error(`Нет текстов для города ${slug} в shared/data/delivery.ts`);
 const memorial = c.focus === 'memorial';
 // Прощание – венки 110/125 см и корзины; возложение – небольшие венки 90/110 см.
 const farewell = PRODUCTS.filter((p) => !p.placeholder && ((p.section === 'funeral-wreaths' && (p.size === '110' || p.size === '125')) || p.section === 'funeral-baskets'));
-const list = (memorial ? cemeteryWreaths().filter((p) => !p.placeholder) : farewell).slice(0, 8);
+// Свой набор для каждого города: сдвиг по порядку города, чтобы витрины не повторялись.
+const pool = memorial ? cemeteryWreaths().filter((p) => !p.placeholder) : farewell;
+const shift = (CITIES.findIndex((x) => x.slug === slug) * 4) % Math.max(pool.length, 1);
+const list = [...pool.slice(shift), ...pool.slice(0, shift)].slice(0, 8);
 const service = memorial ? '/services/memorial-date/' : '/services/delivery-to-farewell/';
 const ld = { '@context': 'https://schema.org', '@type': 'Service', name: c.h1,
   serviceType: memorial ? 'Доставка и возложение венков к памятной дате' : 'Доставка ритуальных венков',
