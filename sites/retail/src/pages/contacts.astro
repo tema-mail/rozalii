@@ -1,0 +1,67 @@
+---
+// «Контакты» – со страницы Тильды /contact (снято 26.10.2026). Все телефоны: главный – из шапки Тильды, два – со страницы
+// «Контакты» (какой главный – вопрос клиенту, docs/РЕШЕНИЯ.md №8). Соцсети Тильды вели на чужой магазин – не ставим.
+// Реквизиты на Тильде – заглушки «[ИНН]»: блок появится, когда клиент пришлёт данные.
+import InfoPage from '@shared/components/InfoPage.astro';
+import { R, SITE, OPT_URL, CITIES } from '@shared/lib/site';
+import { GEO } from '@shared/data/delivery';
+import { orgLd } from '@shared/lib/schema';
+import { u } from '@shared/lib/url';
+
+const pages = Object.fromEntries(CITIES.map((c) => [c.name, `${R.delivery}${c.slug}/`]));
+const map = (a: string) => `https://yandex.ru/maps/?text=${encodeURIComponent(a)}`;
+---
+<InfoPage title="Контакты Розалии – ритуальные венки, Сергиев Посад"
+  description="Телефоны, почта и адрес производства Розалии в Сергиево-Посадском округе. Оформить заказ, уточнить наличие, рассчитать доставку или получить оптовые условия."
+  h1="Контакты"
+  lead="Свяжитесь с нами, чтобы оформить заказ, уточнить наличие, рассчитать доставку или получить условия для оптовых поставок."
+  img="/img/s/kontakty" imgAlt="Контакты Розалии"
+  crumbs={[{ name: 'Главная', href: '/' }, { name: 'Контакты', href: R.contacts }]}
+  buttons={[['Позвонить', SITE.phone.href], ['Написать', '#zayavka']]}
+  ld={[orgLd(new URL(R.contacts, Astro.site).href)]}
+  cta={{ title: 'Напишите нам', text: `${SITE.hours}. Ответим, уточним наличие и рассчитаем доставку.`, kind: 'question', button: 'Отправить' }}>
+  <Fragment slot="after">
+    <section class="section">
+      <div class="wrap">
+        <div class="cards">
+          <div class="card">
+            <h3>Телефоны</h3>
+            {SITE.phones.map((p) => <p><a class="link" href={p.href}>{p.text}</a></p>)}
+          </div>
+          <div class="card">
+            <h3>Почта</h3>
+            <p><a class="link" href={`mailto:${SITE.email}`}>{SITE.email}</a></p>
+            <h3 style="margin-top:16px">Часы работы</h3>
+            <p>{SITE.hours}</p>
+          </div>
+          <div class="card">
+            <h3>Производство и самовывоз</h3>
+            <p>{SITE.address}</p>
+            <p class="mut">Перед приездом позвоните – подтвердим готовность заказа и время получения.</p>
+            <p><a class="link" href={map(SITE.address)} target="_blank" rel="noopener">Открыть на Яндекс Картах</a></p>
+          </div>
+          <div class="card">
+            <h3>Магазин</h3>
+            <p>{SITE.addressHead}</p>
+            <p><a class="link" href={map(SITE.addressHead)} target="_blank" rel="noopener">Открыть на Яндекс Картах</a></p>
+          </div>
+        </div>
+      </div>
+    </section>
+    <section class="section section--cream">
+      <div class="wrap hero__grid" style="align-items:start">
+        <div>
+          <h2>Доставка</h2>
+          <p>Возим венки, корзины и композиции своим транспортом по Сергиеву Посаду и ближайшим городам:</p>
+          <div class="chips" style="margin-top:16px">{GEO.map((g) => (pages[g] ? <a class="chip" href={u(pages[g])}>{g}</a> : <span class="chip">{g}</span>))}</div>
+          <p>По Москве – доставка и возложение к памятной дате. Оптовые заказы в другие регионы отправляем транспортными компаниями.</p>
+          <a class="btn btn--ghost" href={u(R.delivery)}>Подробнее о доставке</a>
+        </div>
+        <div class="cards" style="grid-template-columns:1fr">
+          <div class="card"><h3>Частным клиентам</h3><p>Выберите готовое изделие или закажите свой вариант.</p><a class="link" href={u(R.catalog)}>Смотреть каталог</a></div>
+          <div class="card"><h3>Оптовым клиентам</h3><p>Работаем с ритуальными магазинами, агентствами и торговыми точками.</p><a class="link" href={OPT_URL}>Условия для оптовиков</a></div>
+        </div>
+      </div>
+    </section>
+  </Fragment>
+</InfoPage>
