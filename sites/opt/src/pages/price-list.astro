@@ -1,0 +1,36 @@
+---
+// Прайс-лист: таблица всех позиций с артикулом. Оптовых цен клиент ещё не дал – колонка «по запросу», страница noindex,
+// PDF – когда будут цены. Цены появятся из админки (priceOpt в каталоге).
+import InfoPage from '@shared/components/InfoPage.astro';
+import { O } from '@shared/lib/site';
+import { PRODUCTS, priceText } from '@shared/lib/catalog';
+import { u } from '@shared/lib/url';
+---
+<InfoPage noindex title="Оптовый прайс-лист на ритуальные венки – Розалии"
+  description="Прайс-лист на ритуальные венки, корзины и композиции оптом от производителя: артикулы, размеры, исполнения. Актуальные оптовые цены – по заявке."
+  h1="Оптовый прайс-лист"
+  lead={`${PRODUCTS.length} позиций с артикулами. Актуальные оптовые цены и наличие пришлём по заявке – с учётом объёма партии.`}
+  crumbs={[{ name: 'Главная', href: '/' }, { name: 'Прайс-лист', href: O.price }]}
+  buttons={[['Получить прайс с ценами', '#zayavka'], ['Каталог с фото', u(O.catalog)]]}
+  cta={{ title: 'Получить прайс с ценами', text: 'Оставьте телефон и укажите, что интересует, – пришлём актуальные цены и условия поставки.', kind: 'price', button: 'Получить прайс' }}>
+  <Fragment slot="after">
+    <section class="section">
+      <div class="wrap">
+        <div class="table-wrap" style="overflow-x:auto">
+          <table class="table">
+            <thead><tr><th>Артикул</th><th>Наименование</th><th>Раздел</th><th>Размер</th><th>Исполнений</th><th>Цена опт</th></tr></thead>
+            <tbody>
+              {PRODUCTS.map((p) => (
+                <tr><td>{p.sku}</td><td>{p.title}</td><td>{p.sectionName}</td><td>{p.size ? `${p.size} см` : '–'}</td><td>{p.variants.length || 1}</td>
+                  <td>{p.priceOpt ? priceText(p, true) : 'по запросу'}</td></tr>
+              ))}
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+  </Fragment>
+</InfoPage>
+<style is:global>
+  @media (max-width: 640px) { .table th:nth-child(3), .table td:nth-child(3), .table th:nth-child(5), .table td:nth-child(5) { display: none; } }
+</style>
