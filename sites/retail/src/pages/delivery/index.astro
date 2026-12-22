@@ -1,0 +1,43 @@
+---
+import InfoPage from '@shared/components/InfoPage.astro';
+import { R, SITE, CITIES, OPT_URL } from '@shared/lib/site';
+import { GEO, DELIVERY_HUB as D } from '@shared/data/delivery';
+import { u, pic } from '@shared/lib/url';
+
+const pages = Object.fromEntries(CITIES.map((c) => [c.name, `${R.delivery}${c.slug}/`]));
+---
+<InfoPage title={D.title} description={D.descr} h1={D.h1} lead={D.lead} img="/img/s/dostavka" imgAlt="Доставка ритуальных венков Розалии"
+  crumbs={[{ name: 'Главная', href: '/' }, { name: 'Доставка и оплата', href: R.delivery }]}
+  buttons={[['Перейти в каталог', u(R.catalog)], ['Рассчитать доставку', '#zayavka']]}
+  cardsTitle="Способы получения" cards={D.cards} stepsTitle="Как оформить заказ" steps={D.steps} faq={D.faq}
+  cta={{ title: 'Рассчитать доставку', text: `Напишите адрес и время – назовём стоимость доставки до оплаты. ${SITE.hours}.`, kind: 'order', button: 'Рассчитать доставку' }}>
+  <Fragment slot="after">
+    <section class="section">
+      <div class="wrap hero__grid" style="align-items:start">
+        <div>
+          <h2>География доставки</h2>
+          <p>Своим транспортом возим по направлениям. По выделенным городам – отдельные страницы с условиями.</p>
+          <div class="chips" style="margin-top:16px">
+            {GEO.map((g) => (pages[g] ? <a class="chip" href={u(pages[g])} style="border-color:var(--green-500);color:var(--green-500);font-weight:600">{g} →</a> : <span class="chip">{g}</span>))}
+          </div>
+          <p class="note">По Москве – <a href={u(`${R.delivery}moscow/`)}>доставка и возложение к памятной дате</a>. Стоимость доставки в любой город назовём под адрес.</p>
+        </div>
+        <img src={pic('/img/s/karta-dostavki', 800)} alt="Карта направлений доставки из Сергиева Посада" width="800" height="560" loading="lazy" style="border-radius:var(--radius)" />
+      </div>
+    </section>
+    <section class="section section--cream">
+      <div class="wrap">
+        <h2>Оплата</h2>
+        <div class="cards" style="margin-top:24px">
+          <div class="card"><h3>Розничные заказы</h3><p>Условия оплаты согласуем при оформлении. Если заказ с доставкой к месту прощания, все детали обговорим заранее.</p></div>
+          <div class="card"><h3>Стоимость до оплаты</h3><p>Стоимость изделия, доставки и дополнительных услуг подтверждаем при оформлении – до оплаты.</p></div>
+          <div class="card"><h3>По договору</h3><p>При необходимости работу оформим договором: условия поставки, оплаты и объём согласуем до начала.</p></div>
+          <div class="card"><h3>Оптовые заказы</h3><p>Предоплата, частичная предоплата, расчёт при получении, договор, поставка под реализацию. <a href={OPT_URL}>Условия для оптовиков</a></p></div>
+        </div>
+      </div>
+    </section>
+  </Fragment>
+  <h2>Доставка к месту прощания и на кладбище</h2>
+  <p>Привезём заказ в морг, крематорий, храм или к месту церемонии к согласованному времени – подробнее на странице <a href={u('/services/delivery-to-farewell/')}>доставки к месту прощания</a>. Если вы не можете приехать на кладбище, закажите <a href={u('/services/memorial-date/')}>возложение к памятной дате</a> с фотоотчётом.</p>
+  <p>Оптовые партии в другие регионы отправляем транспортными компаниями с документами и трек-номером – <a href={`${OPT_URL}/delivery/`}>доставка для оптовиков</a>.</p>
+</InfoPage>

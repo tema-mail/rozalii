@@ -1,0 +1,42 @@
+---
+// Страница города доставки: свой сценарий (прощание или возложение), соседние направления, живая витрина товаров.
+import InfoPage from '@shared/components/InfoPage.astro';
+import ProductCard from '@shared/components/ProductCard.astro';
+import { R, CITIES } from '@shared/lib/site';
+import { CITY_PAGES } from '@shared/data/delivery';
+import { PRODUCTS, cemeteryWreaths } from '@shared/lib/catalog';
+import { u } from '@shared/lib/url';
+
+export function getStaticPaths() {
+  return CITIES.map((c) => ({ params: { city: c.slug }, props: { slug: c.slug, name: c.name } }));
+}
+const { slug, name } = Astro.props;
+const c = CITY_PAGES[slug];
+const memorial = c.focus === 'memorial';
+// Прощание – венки 110/125 см и корзины; возложение – небольшие венки 90/110 см.
+const farewell = PRODUCTS.filter((p) => !p.placeholder && ((p.section === 'funeral-wreaths' && (p.size === '110' || p.size === '125')) || p.section === 'funeral-baskets'));
+const list = (memorial ? cemeteryWreaths().filter((p) => !p.placeholder) : farewell).slice(0, 8);
+const service = memorial ? '/services/memorial-date/' : '/services/delivery-to-farewell/';
+const ld = { '@context': 'https://schema.org', '@type': 'Service', name: c.h1,
+  serviceType: memorial ? 'Доставка и возложение венков к памятной дате' : 'Доставка ритуальных венков',
+  provider: { '@type': 'Organization', name: 'Розалии' }, areaServed: [name, ...c.near],
+  url: new URL(`${R.delivery}${slug}/`, Astro.site).href };
+const cta = memorial ? 'Заказать возложение' : 'Заказать доставку';
+---
+<InfoPage title={c.title} description={c.descr} h1={c.h1} lead={c.lead} img={`/img/s/${c.hero}`}
+  crumbs={[{ name: 'Главная', href: '/' }, { name: 'Доставка и оплата', href: R.delivery }, { name, href: `${R.delivery}${slug}/` }]}
+  buttons={[[cta, '#zayavka'], ['Смотреть каталог', u(memorial ? R.cemetery : R.catalog)]]}
+  cardsTitle={c.cardsTitle} cards={c.cards} faq={c.faq} ld={[ld]}
+  cta={{ title: cta, text: 'Оставьте заявку – уточним адрес и время, назовём стоимость доставки до оплаты. Принимаем заявки круглосуточно.', kind: 'service', button: cta }}>
+  <Fragment slot="after">
+    <section class="section section--cream">
+      <div class="wrap">
+        <h2>{memorial ? 'Венки для возложения' : 'Венки и корзины на прощание'}</h2>
+        <div class="products" style="margin-top:24px">{list.map((p) => <ProductCard p={p} />)}</div>
+        <div class="btns" style="margin-top:24px"><a class="btn btn--ghost" href={u(memorial ? R.cemetery : R.wreaths)}>Все {memorial ? 'венки на кладбище' : 'ритуальные венки'}</a></div>
+      </div>
+    </section>
+  </Fragment>
+  {c.text.map((t) => <p>{t}</p>)}
+  <p class="note">{c.nearText} Все направления – на странице <a href={u(R.delivery)}>доставки и оплаты</a>. Подробнее об услуге – <a href={u(service)}>{memorial ? 'возложение к памятной дате' : 'доставка к месту прощания'}</a>.</p>
+</InfoPage>
