@@ -1,0 +1,127 @@
+---
+import Base from '@shared/components/Base.astro';
+import Blocks from '@shared/components/Blocks.astro';
+import ProductCard from '@shared/components/ProductCard.astro';
+import { R, SECTIONS, SIZES, SERVICES, CITIES, OPT_URL } from '@shared/lib/site';
+import { PRODUCTS, bySection, bySize } from '@shared/lib/catalog';
+import { orgLd, faqLd } from '@shared/lib/schema';
+import { u, pic } from '@shared/lib/url';
+
+// Тексты первого экрана, преимуществ и вопросов – с главной rozalii.ru (Тильда, снято 26.10.2026).
+const faq: [string, string][] = [
+  ['Работаете только оптом?', 'Нет. Основное направление – оптовые поставки, но принимаем и розничные заказы: доставка по Сергиеву Посаду, ближайшим городам и Московской области. Оптовикам – <a href="' + OPT_URL + '">отдельный сайт с прайсом</a>.'],
+  ['Можно заказать венок срочно?', 'Да. Принимаем срочные заказы и при возможности производства изготовим изделие в день обращения.'],
+  ['Можно изготовить венок по фотографии или эскизу?', 'Да. Изготавливаем ритуальные венки по индивидуальным эскизам, фотографиям и пожеланиям заказчика.'],
+  ['Можно заказать траурную ленту вместе с венком?', 'Да. Подготовим ленту выбранного цвета с вашим текстом и добавим её к венку, корзине или композиции.'],
+  ['Можете доставить заказ прямо к месту прощания?', 'Да. Доставляем венки и композиции в морг, крематорий, храм и к месту церемонии к согласованному времени.'],
+  ['Можно заказать доставку, если я не могу присутствовать лично?', 'Да. Доставим и возложим венок или корзину, а после выполнения отправим фотоотчёт. Так заказывают и к памятным датам.'],
+];
+const perks: [string, string, string][] = [
+  ['Собственное производство', 'Ритуальные венки, корзины и композиции – полный цикл изготовления.', 'M4 20V9l5 3V9l5 3V5h6v15z'],
+  ['Венки 90–140 см', 'Четыре размера и десятки исполнений – от небольшого венка на могилу до элитного.', 'M12 3a9 9 0 1 0 0 18 9 9 0 0 0 0-18Zm0 4a5 5 0 1 1 0 10 5 5 0 0 1 0-10Z'],
+  ['Срочное изготовление', 'Срочные заказы – изготовление за день при возможности производства.', 'M12 7v5l3 2M12 3a9 9 0 1 0 0 18 9 9 0 0 0 0-18Z'],
+  ['Доставка и возложение', 'Привезём к месту прощания, возложим к памятной дате и пришлём фотоотчёт.', 'M3 7h11v9H3zM14 10h4l3 3v3h-7z'],
+];
+const top = PRODUCTS.filter((p) => !p.placeholder).slice(0, 8);
+---
+<Base
+  title="Ритуальные венки от производителя в Сергиевом Посаде – Розалии"
+  description="Ритуальные венки 90–140 см, корзины и композиции от производителя в Сергиевом Посаде. Траурные ленты с надписью, доставка к месту прощания по Московской области, срочное изготовление."
+  ld={[orgLd(new URL('/', Astro.site).href), faqLd(faq)]}>
+  <section class="hero">
+    <div class="wrap hero__grid">
+      <div>
+        <h1>Производство ритуальных венков и&nbsp;композиций в&nbsp;Сергиевом&nbsp;Посаде</h1>
+        <p class="lead">Ритуальные венки, корзины и композиции от производителя. Стандарт и на заказ, траурные ленты с надписью. Доставка по Московской области, к месту прощания – к согласованному времени.</p>
+        <div class="btns" style="margin:28px 0 30px">
+          <a class="btn" href={u(R.catalog)}>Смотреть каталог →</a>
+          <a class="btn btn--ghost" href={OPT_URL}>Получить оптовый прайс</a>
+        </div>
+        <div class="tiles">
+          {SECTIONS.map((s) => (
+            <a class="tile" href={u(`/catalog/${s.key}/`)}>
+              <img src={pic(s.img, 800)} alt={s.name} width="400" height="300" />
+              <span class="tile__name">{s.short}<span class="tile__arrow">→</span></span>
+            </a>
+          ))}
+        </div>
+      </div>
+      <div class="hero__img">
+        <img src={pic('/img/s/hero', 1600)} alt="Ритуальный венок из белых цветов с траурной лентой и плетёная корзина" width="800" height="476" fetchpriority="high" />
+      </div>
+    </div>
+  </section>
+
+  <section class="section" style="padding-top:40px">
+    <div class="wrap cards">
+      {perks.map(([t, d, ico]) => (
+        <div class="card">
+          <div class="card__ico"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"><path d={ico} /></svg></div>
+          <h3>{t}</h3><p>{d}</p>
+        </div>
+      ))}
+    </div>
+  </section>
+
+  <section class="section section--cream">
+    <div class="wrap">
+      <h2>Ритуальные венки по размеру</h2>
+      <p class="lead muted">Размер выбирают по поводу: на прощание от семьи или коллектива берут 110–140 см, на могилу и к памятной дате – 90–110 см.</p>
+      <div class="cards" style="margin-top:26px">
+        {SIZES.map((z) => (
+          <a class="card" href={u(`${R.wreaths}${z.slug}/`)} style="text-decoration:none">
+            <h3>Венки {z.cm} см</h3>
+            <p>{z.use[0].toUpperCase() + z.use.slice(1)}. {bySize(z.cm).length} моделей.</p>
+          </a>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="wrap">
+      <div style="display:flex;justify-content:space-between;align-items:end;gap:20px;flex-wrap:wrap;margin-bottom:26px">
+        <h2 style="margin:0">Выберите ритуальные изделия</h2>
+        <a class="btn btn--ghost btn--sm" href={u(R.catalog)}>Весь каталог – {PRODUCTS.length} изделий</a>
+      </div>
+      <div class="products">{top.map((p, i) => <ProductCard p={p} eager={i < 4} />)}</div>
+    </div>
+  </section>
+
+  <section class="section section--cream">
+    <div class="wrap">
+      <h2>Услуги</h2>
+      <div class="cards" style="margin-top:26px">
+        {SERVICES.map((s) => (
+          <a class="tile" href={u(`${R.services}${s.slug}/`)}>
+            <img src={pic(s.img, 800)} alt={s.name} width="400" height="300" loading="lazy" />
+            <span class="tile__name">{s.name}<span class="tile__arrow">→</span></span>
+          </a>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="wrap">
+      <h2>Доставка ритуальных венков</h2>
+      <p class="lead muted">Возим своим транспортом из Сергиева Посада по ближайшим городам Московской области. По Москве – доставка и возложение к памятной дате.</p>
+      <div class="chips" style="margin-top:20px">
+        {CITIES.map((c) => <a class="chip" href={u(`${R.delivery}${c.slug}/`)}>{c.name}</a>)}
+        <a class="chip" href={u(R.delivery)}>Все города и условия →</a>
+      </div>
+    </div>
+  </section>
+
+  <section class="section section--cream">
+    <div class="wrap cta" style="background:linear-gradient(120deg,#003d20,#2f6e47)">
+      <div>
+        <h2>Оптом – для ритуальных агентств и магазинов</h2>
+        <p>Венки, корзины и композиции от производителя с отгрузкой по России. Прайс, условия и доставка – на оптовом сайте.</p>
+      </div>
+      <div class="btns" style="justify-content:flex-end"><a class="btn btn--white" href={OPT_URL}>Оптовый сайт →</a></div>
+    </div>
+  </section>
+
+  <Blocks faq={faq} cta={{ title: 'Выберите изделие или обсудите заказ с нами', text: 'Посмотрите готовые венки, корзины и композиции в каталоге или свяжитесь с нами, если нужен индивидуальный заказ, доставка или оптовая поставка. Принимаем обращения круглосуточно.', kind: 'question', links: [['Смотреть каталог', R.catalog]] }} />
+</Base>
