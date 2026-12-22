@@ -1,0 +1,49 @@
+---
+// Страница каталога розницы: шапка с крошками и вводом, чипы (разделы или размеры), сетка товаров, текст, FAQ, заявка.
+// Используется для общего каталога, разделов, размеров венков и «Венков на кладбище».
+import Base from './Base.astro';
+import Blocks from './Blocks.astro';
+import ProductCard from './ProductCard.astro';
+import type { Product } from '../lib/catalog';
+import { crumbsLd, faqLd } from '../lib/schema';
+import { u } from '../lib/url';
+import { R } from '../lib/site';
+
+interface Props {
+  title: string; description: string; h1: string; lead: string;
+  crumbs: { name: string; href: string }[];
+  products: Product[];
+  chips?: { name: string; href: string }[];
+  faq?: [string, string][];
+  noindex?: boolean;
+}
+const { title, description, h1, lead, crumbs, products, chips = [], faq = [], noindex = false } = Astro.props;
+const here = Astro.url.pathname;
+const itemList = {
+  '@context': 'https://schema.org', '@type': 'ItemList', name: h1,
+  itemListElement: products.map((p, i) => ({ '@type': 'ListItem', position: i + 1, url: new URL(p.url, Astro.site).href, name: p.title })),
+};
+---
+<Base title={title} description={description} noindex={noindex}
+  ld={[crumbsLd(Astro.site, crumbs), itemList, ...(faq.length ? [faqLd(faq)] : [])]}>
+  <section class="page-head">
+    <div class="wrap">
+      <Blocks crumbs={crumbs} />
+      <h1>{h1}</h1>
+      <p class="lead">{lead}</p>
+    </div>
+  </section>
+  <section class="section" style="padding-top:34px">
+    <div class="wrap">
+      {chips.length > 0 && (
+        <nav class="chips" aria-label="Разделы">
+          {chips.map((c) => <a class="chip" href={u(c.href)} aria-current={c.href === here ? 'page' : undefined}>{c.name}</a>)}
+        </nav>
+      )}
+      <p class="muted" style="font-size:14px">{products.length} изделий · цена по запросу – менеджер назовёт стоимость и срок после заявки</p>
+      <div class="products">{products.map((p, i) => <ProductCard p={p} eager={i < 4} />)}</div>
+      <div class="prose" style="margin-top:48px"><slot /></div>
+    </div>
+  </section>
+  <Blocks faq={faq} cta={{ title: 'Не нашли нужный венок?', text: 'Изготовим по фотографии или эскизу, подберём размер и цвет, добавим траурную ленту с надписью. Оставьте заявку – перезвоним и назовём цену.', kind: 'order', links: [['Доставка и оплата', R.delivery]] }} />
+</Base>

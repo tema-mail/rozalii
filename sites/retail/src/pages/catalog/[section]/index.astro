@@ -1,0 +1,20 @@
+---
+import CatalogPage from '@shared/components/CatalogPage.astro';
+import { bySection } from '@shared/lib/catalog';
+import { SECTIONS, SIZES, R } from '@shared/lib/site';
+import { SECTION_TEXT } from '@shared/data/catalog-texts';
+
+export function getStaticPaths() {
+  return SECTIONS.map((s) => ({ params: { section: s.key }, props: { key: s.key, name: s.name } }));
+}
+const { key, name } = Astro.props;
+const t = SECTION_TEXT[key];
+const chips = key === 'funeral-wreaths'
+  ? [{ name: 'Все венки', href: R.wreaths }, ...SIZES.map((z) => ({ name: `${z.cm} см`, href: `${R.wreaths}${z.slug}/` })), { name: 'На кладбище', href: R.cemetery }]
+  : SECTIONS.map((s) => ({ name: s.name, href: `/catalog/${s.key}/` }));
+---
+<CatalogPage title={t.title} description={t.description} h1={t.h1} lead={t.lead}
+  crumbs={[{ name: 'Главная', href: '/' }, { name: 'Каталог', href: R.catalog }, { name, href: `/catalog/${key}/` }]}
+  products={bySection(key)} chips={chips} faq={t.faq}>
+  <Fragment set:html={t.body} />
+</CatalogPage>

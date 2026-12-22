@@ -1,0 +1,13 @@
+---
+import CatalogPage from '@shared/components/CatalogPage.astro';
+import { PRODUCTS } from '@shared/lib/catalog';
+import { SECTIONS, SIZES, R } from '@shared/lib/site';
+const chips = [...SECTIONS.map((s) => ({ name: s.name, href: `/catalog/${s.key}/` })), ...SIZES.map((z) => ({ name: `Венки ${z.cm} см`, href: `${R.wreaths}${z.slug}/` })), { name: 'Венки на кладбище', href: R.cemetery }];
+---
+<CatalogPage
+  title="Каталог ритуальных венков, корзин и композиций от производителя | Розалии"
+  description="Каталог ритуальных изделий Розалии: 58 венков 90–140 см, плетёные корзины и композиции в горшках. Производство в Сергиевом Посаде, лента с надписью, доставка по Московской области."
+  h1="Каталог ритуальных изделий"
+  lead="Венки, корзины и композиции собственного производства. Выберите раздел или размер – или оставьте заявку, подберём сами."
+  crumbs={[{ name: 'Главная', href: '/' }, { name: 'Каталог', href: R.catalog }]}
+  products={PRODUCTS} chips={chips} />

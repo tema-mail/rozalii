@@ -1,0 +1,84 @@
+---
+// Две сущности под одним шаблоном адреса /catalog/<раздел>/<slug>/:
+// карточка товара (69) и каталог размера венков (/catalog/funeral-wreaths/110-cm/ – 4 страницы).
+import Base from '@shared/components/Base.astro';
+import Blocks from '@shared/components/Blocks.astro';
+import CatalogPage from '@shared/components/CatalogPage.astro';
+import ProductCard from '@shared/components/ProductCard.astro';
+import Buy from '@shared/islands/Buy.tsx';
+import { PRODUCTS, bySize, type Product } from '@shared/lib/catalog';
+import { R, SIZES, OPT_URL } from '@shared/lib/site';
+import { crumbsLd, productLd } from '@shared/lib/schema';
+import { u } from '@shared/lib/url';
+import SEO from '@shared/data/product-seo.json';
+import { SIZE_TEXT } from '@shared/data/catalog-texts';
+
+export function getStaticPaths() {
+  const products = PRODUCTS.map((p) => ({ params: { section: p.section, slug: p.slug }, props: { kind: 'product' as const, p } }));
+  const sizes = SIZES.map((z) => ({ params: { section: 'funeral-wreaths', slug: z.slug }, props: { kind: 'size' as const, z } }));
+  return [...products, ...sizes];
+}
+
+const props = Astro.props as { kind: 'product'; p: Product } | { kind: 'size'; z: (typeof SIZES)[number] };
+const home = { name: 'Главная', href: '/' };
+const cat = { name: 'Каталог', href: R.catalog };
+const wreaths = { name: 'Ритуальные венки', href: R.wreaths };
+const sizeChips = [{ name: 'Все венки', href: R.wreaths }, ...SIZES.map((x) => ({ name: `${x.cm} см`, href: `${R.wreaths}${x.slug}/` })), { name: 'На кладбище', href: R.cemetery }];
+
+let p: Product | undefined, seo: { title: string; description: string } | undefined, related: Product[] = [], crumbs: { name: string; href: string }[] = [];
+if (props.kind === 'product') {
+  p = props.p;
+  const s = (SEO as Record<string, { title: string; description: string }>)[p.uid];
+  seo = { title: s.title, description: s.description.replace(/ Опт и розница[^.]*\./, ' Лента с надписью, доставка по Московской области.') };
+  crumbs = [home, cat, { name: p.sectionName, href: `/catalog/${p.section}/` },
+    ...(p.size && p.section === 'funeral-wreaths' ? [{ name: `${p.size} см`, href: `${R.wreaths}${p.size}-cm/` }] : []),
+    { name: p.title, href: p.url }];
+  related = PRODUCTS.filter((x) => x.uid !== p!.uid && x.section === p!.section && x.size === p!.size).slice(0, 4);
+}
+const NOUN: Record<string, string> = { 'funeral-wreaths': 'Ритуальный венок', 'funeral-baskets': 'Ритуальная плетёная корзина', 'potted-arrangements': 'Ритуальная композиция в горшке' };
+const z = props.kind === 'size' ? props.z : undefined;
+const zList = z ? bySize(z.cm) : [];
+---
+{z && (
+  <CatalogPage
+    title={`Венки ${z.cm} см купить – ритуальные венки ${z.cm} см от производителя | Розалии`}
+    description={`Ритуальные венки ${z.cm} см: ${zList.length} моделей собственного производства в Сергиевом Посаде – ${z.use}. Лента с надписью, доставка по Московской области.`}
+    h1={`Ритуальные венки ${z.cm} см`}
+    lead={`${z.use[0].toUpperCase() + z.use.slice(1)}. ${zList.length} моделей, у многих несколько цветовых исполнений.`}
+    crumbs={[home, cat, wreaths, { name: `${z.cm} см`, href: `${R.wreaths}${z.slug}/` }]}
+    products={zList} chips={sizeChips}>
+    <Fragment set:html={SIZE_TEXT[z.cm].body} />
+  </CatalogPage>
+)}
+{p && seo && (
+  <Base title={seo.title} description={seo.description} ld={[crumbsLd(Astro.site, crumbs), productLd(Astro.site, p)]} ogImage={`${p.photos[0]}-1000.webp`}>
+    <section class="section" style="padding-top:0">
+      <div class="wrap">
+        <Blocks crumbs={crumbs} />
+        <h1 style="margin-top:18px;font-size:clamp(26px,3vw,40px)">{p.title}</h1>
+        <Buy client:load uid={p.uid} title={p.title} url={p.url} photos={p.photos} variants={p.variants} sku={p.sku}
+          madeToOrder={p.madeToOrder} category={p.sectionName} />
+        <div class="prose" style="margin-top:44px">
+          <h2>Описание</h2>
+          <p>{NOUN[p.section]} для церемонии прощания, возложения или памятной даты{p.size ? `, размер ${p.size} см` : ''}. Цветовое исполнение и наличие уточняйте при оформлении заказа.</p>
+          <table class="specs">
+            <tr><td>Артикул</td><td>{p.sku}</td></tr>
+            {p.size && <tr><td>Размер</td><td>{p.size} см</td></tr>}
+            {p.variants.length > 0 && <tr><td>Исполнения</td><td>{p.variants.map((v) => v.color).join(', ')}</td></tr>}
+            <tr><td>Изготовление</td><td>{p.madeToOrder ? 'Под заказ, срок – при подтверждении' : 'Собственное производство, Сергиев Посад'}</td></tr>
+            <tr><td>Траурная лента</td><td>Белая, чёрная, красная или бордовая – с вашей надписью (<a href={u('/services/mourning-ribbons/')}>подробнее</a>)</td></tr>
+            <tr><td>Доставка</td><td><a href={u(R.delivery)}>По Сергиеву Посаду и Московской области</a>, к месту прощания – к согласованному времени</td></tr>
+          </table>
+          <p class="muted" style="font-size:14px">Оптом – по прайсу на <a href={OPT_URL}>оптовом сайте</a>.</p>
+        </div>
+        {related.length > 0 && (
+          <div style="margin-top:44px">
+            <h2>Похожие изделия</h2>
+            <div class="products">{related.map((x) => <ProductCard p={x} />)}</div>
+          </div>
+        )}
+      </div>
+    </section>
+    <Blocks cta={{ title: 'Нужна помощь с выбором?', text: 'Подскажем размер и исполнение, согласуем надпись на ленте, время и место доставки. Принимаем заявки круглосуточно.', kind: 'order' }} />
+  </Base>
+)}
