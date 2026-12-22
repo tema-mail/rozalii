@@ -1,0 +1,22 @@
+---
+// Юридические страницы розницы: политика, пользовательское соглашение, согласие на обработку данных.
+import LegalPage from '@shared/components/LegalPage.astro';
+import { R } from '@shared/lib/site';
+import policy from '@shared/data/legal/policy.txt?raw';
+import agreement from '@shared/data/legal/agreement.txt?raw';
+import consent from '@shared/data/legal/consent.txt?raw';
+
+export function getStaticPaths() {
+  const docs = [
+    { href: R.policy, text: policy, title: 'Политика конфиденциальности – Розалии',
+      description: 'Политика конфиденциальности сайта Розалии: какие персональные данные собираются при заявке и заказе, для чего используются и как защищаются. Права пользователя.' },
+    { href: R.agreement, text: agreement, title: 'Пользовательское соглашение – Розалии',
+      description: 'Пользовательское соглашение сайта Розалии: условия использования сайта, оформления заявок и заказов ритуальной продукции, права и обязанности сторон.' },
+    { href: R.consent, text: consent, title: 'Согласие на обработку персональных данных – Розалии',
+      description: 'Согласие на обработку персональных данных при отправке заявки и заказа на сайте Розалии: какие данные, цели, срок и порядок отзыва.' },
+  ];
+  return docs.map((d) => ({ params: { legal: d.href.replaceAll('/', '') }, props: d }));
+}
+const d = Astro.props;
+---
+<LegalPage text={d.text} href={d.href} title={d.title} description={d.description} />

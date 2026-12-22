@@ -1,0 +1,27 @@
+---
+// Юридическая страница из текста shared/data/legal/*.txt: 1-я строка – H1, «N. Заголовок» – H2, остальное – абзацы.
+// Заглушки «[НУЖНО …]», «ПЕРЕД ПУБЛИКАЦИЕЙ …», «Примечание: …»: на стенде – подсвечены для клиента,
+// в боевой сборке – ошибка сборки (недозаполненный документ в бой не уходит).
+import Base from './Base.astro';
+import Blocks from './Blocks.astro';
+import { crumbsLd } from '../lib/schema';
+
+interface Props { text: string; href: string; title: string; description: string }
+const { text, href, title, description } = Astro.props;
+const stand = import.meta.env.PUBLIC_STAND === '1';
+const lines = text.split('\n').map((l) => l.trim()).filter(Boolean);
+const h1 = lines.shift()!;
+const todo = (l: string) => /^\[НУЖНО|^ПЕРЕД ПУБЛИКАЦИЕЙ|^Примечание:/.test(l);
+const left = lines.filter(todo);
+if (left.length && !stand) throw new Error(`${href}: в документе ${left.length} незаполненных мест – заполнить до боя (shared/data/legal)`);
+const crumbs = [{ name: 'Главная', href: '/' }, { name: h1, href }];
+---
+<Base title={title} description={description} ld={[crumbsLd(Astro.site, crumbs)]}>
+  <section class="page-head"><div class="wrap"><Blocks crumbs={crumbs} /><h1>{h1}</h1></div></section>
+  <section class="section">
+    <div class="wrap prose">
+      {lines.map((l) => (todo(l) ? <p class="note" style="background:#fff3cd;color:#664d03">{l}</p>
+        : /^\d+\.\s+[А-ЯЁA-Z]/.test(l) && l.length < 120 ? <h2>{l}</h2> : <p>{l}</p>))}
+    </div>
+  </section>
+</Base>
