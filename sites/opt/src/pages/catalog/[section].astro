@@ -1,0 +1,25 @@
+---
+// Разделы оптового каталога: венки, корзины, композиции в горшках.
+import CatalogPage from '@shared/components/CatalogPage.astro';
+import { bySection } from '@shared/lib/catalog';
+import { O, SECTIONS } from '@shared/lib/site';
+
+export function getStaticPaths() {
+  return SECTIONS.map((s) => ({ params: { section: s.opt }, props: { key: s.key } }));
+}
+const s = SECTIONS.find((x) => x.key === Astro.props.key)!;
+const list = bySection(s.key);
+const T: Record<string, { h1: string; lead: string; descr: string }> = {
+  'funeral-wreaths': { h1: 'Ритуальные венки оптом', lead: 'Венки 90, 110, 125 и 140 см от производителя: стандартные модели, элитные и под заказ. Небольшие партии и регулярные поставки.',
+    descr: 'Ритуальные венки оптом от производителя: 90, 110, 125 и 140 см, элитные и под заказ. Небольшие партии, регулярные поставки, отправка по России.' },
+  'funeral-baskets': { h1: 'Ритуальные корзины оптом', lead: 'Плетёные корзины с цветочной композицией – для ритуальных магазинов и агентств.',
+    descr: 'Ритуальные плетёные корзины с композицией оптом от производителя. Небольшие партии и регулярные поставки, отправка по России транспортными компаниями.' },
+  'potted-arrangements': { h1: 'Композиции в горшках оптом', lead: 'Цветочные композиции в декоративных горшках – для памятных дат и торговых точек.',
+    descr: 'Ритуальные композиции в горшках оптом от производителя. Собираем поставку из разных категорий, отправка по России транспортными компаниями.' },
+};
+const t = T[s.key];
+---
+<CatalogPage opt title={`${t.h1} от производителя – Розалии`} description={t.descr} h1={t.h1} lead={t.lead}
+  crumbs={[{ name: 'Главная', href: '/' }, { name: 'Оптовый каталог', href: O.catalog }, { name: t.h1, href: `/catalog/${s.opt}/` }]}
+  products={list}
+  chips={[{ name: 'Все', href: O.catalog }, ...SECTIONS.map((x) => ({ name: `${x.short} оптом`, href: `/catalog/${x.opt}/` }))]} />
