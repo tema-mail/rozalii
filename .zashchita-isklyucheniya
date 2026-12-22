@@ -1,0 +1,1 @@
+npm audit: high 0, critical 1	critical – vite в корневом package.json старой копии Тильды (Pages tema-mail.github.io/rozalii); стенд и бой 2027 – только sites/ (npm audit --omit=dev в sites: high 0, critical 0); корень обновить отдельно, 22.12.2026

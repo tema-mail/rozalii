@@ -41,7 +41,7 @@ const n = (i: number) => String(i + 1).padStart(2, '0');
         </div>
         <div class="cta__form">
           <h3>Оставьте заявку</h3>
-          <LeadForm client:visible kind={cta.kind || 'question'} button={cta.button || 'Отправить заявку'} />
+          <LeadForm client:load kind={cta.kind || 'question'} button={cta.button || 'Отправить заявку'} />
         </div>
       </div>
     </div>
