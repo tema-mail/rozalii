@@ -1,0 +1,50 @@
+---
+// Главная опта: ритуальные венки оптом от производителя. Тексты – shared/data/opt.ts.
+import InfoPage from '@shared/components/InfoPage.astro';
+import { O, SECTIONS } from '@shared/lib/site';
+import { OPT_CARDS, OPT_ADVANTAGES, OPT_STEPS, OPT_FAQ } from '@shared/data/opt';
+import { orgLd } from '@shared/lib/schema';
+import { u, pic } from '@shared/lib/url';
+const n = (i: number) => String(i + 1).padStart(2, '0');
+---
+<InfoPage title="Ритуальные венки оптом от производителя – Розалии, Сергиев Посад"
+  description="Ритуальные венки, корзины и композиции оптом от производителя: небольшие партии и регулярные поставки, до 2 000 изделий в месяц, под реализацию, отправка по России."
+  h1="Ритуальные венки и композиции оптом от производителя"
+  lead="Своё производство в Сергиевом Посаде. Поставляем венки, корзины и композиции ритуальным магазинам, агентствам и торговым точкам: от небольших партий до регулярных крупных поставок по всей России."
+  img="/img/s/optom" imgAlt="Ритуальные венки оптом от производителя Розалии"
+  crumbs={[{ name: 'Главная', href: '/' }]}
+  buttons={[['Получить оптовый прайс', '#zayavka'], ['Смотреть каталог', u(O.catalog)]]}
+  cardsTitle="Поставки под задачи вашего бизнеса" cards={OPT_CARDS}
+  stepsTitle="Как начать сотрудничество" steps={OPT_STEPS} faq={OPT_FAQ}
+  ld={[orgLd(new URL('/', Astro.site).href, true)]}
+  cta={{ title: 'Получите каталог и условия поставки', text: 'Расскажите, какая продукция и какой объём нужны. Подберём ассортимент, рассчитаем стоимость и предложим доставку.', kind: 'price', button: 'Получить оптовый прайс' }}>
+  <Fragment slot="after">
+    <section class="section">
+      <div class="wrap">
+        <h2>Ассортимент для оптовых заказов</h2>
+        <p>Поставку можно собрать из разных категорий.</p>
+        <div class="tiles" style="margin-top:24px">
+          {SECTIONS.map((s) => (
+            <a class="tile" href={u(`/catalog/${s.opt}/`)}>
+              <img src={pic(s.img, 800)} alt={`${s.name} оптом`} width="800" height="600" loading="lazy" />
+              <span class="tile__name">{s.short} оптом<span class="tile__arrow">→</span></span>
+            </a>
+          ))}
+        </div>
+      </div>
+    </section>
+    <section class="section section--cream">
+      <div class="wrap">
+        <h2>Преимущества</h2>
+        <div class="cards opt-adv" style="margin-top:24px">
+          {OPT_ADVANTAGES.map(([t, d], i) => <div class="card"><div class="card__ico" style="font:800 18px var(--head)">{n(i)}</div><h3>{t}</h3><p>{d}</p></div>)}
+        </div>
+      </div>
+    </section>
+  </Fragment>
+  <h2>Оптовые цены и условия</h2>
+  <p>Прайс отправляем по заявке: так цены всегда актуальные, а ассортимент подбираем под вашу точку. Условия оплаты и доставки – на страницах <a href={u(O.cooperation)}>условий сотрудничества</a> и <a href={u(O.delivery)}>доставки по России</a>.</p>
+</InfoPage>
+<style is:global>
+  @media (min-width: 900px) { .opt-adv { grid-template-columns: repeat(3, 1fr); } }
+</style>
