@@ -1,6 +1,6 @@
 // Единый список индексируемых страниц розницы: из него строятся sitemap.xml и HTML-карта /sitemap/.
 // Новая страница сайта – строка здесь (иначе её не будет в карте; проверка – scripts/check-sitemap.py).
-import { R, SECTIONS, SIZES, SERVICES, CITIES } from './site';
+import { R, O, SECTIONS, SIZES, SERVICES, CITIES } from './site';
 import { PRODUCTS } from './catalog';
 
 export interface PageLink { href: string; name: string }
@@ -27,3 +27,17 @@ export const LEGAL_LINKS: PageLink[] = [
   { href: R.agreement, name: 'Пользовательское соглашение' },
   { href: R.consent, name: 'Согласие на обработку персональных данных' },
 ];
+
+/** Индексируемые страницы опта. /cooperation/ и /price-list/ – noindex, пока клиент не дал условия и цены: добавить сюда, когда откроем. */
+export function optGroups(): PageGroup[] {
+  return [
+    { title: 'Опт', links: [
+      { href: O.home, name: 'Главная' },
+      { href: O.catalog, name: 'Оптовый каталог' },
+      ...SECTIONS.map((s) => ({ href: `/catalog/${s.opt}/`, name: `${s.short} оптом` })),
+      { href: O.delivery, name: 'Доставка по России' },
+      { href: O.production, name: 'Производство' },
+      { href: O.contacts, name: 'Контакты' },
+    ] },
+  ];
+}
