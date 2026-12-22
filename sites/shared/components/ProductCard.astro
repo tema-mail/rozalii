@@ -1,0 +1,23 @@
+---
+// Карточка товара в сетке: фото, название, размер и исполнения, цена. opt – оптовая витрина: артикул и оптовая цена,
+// без ссылки на розничную карточку (оптовых карточек нет – дубли), подробности окном.
+import type { Product } from '../lib/catalog';
+import { priceText } from '../lib/catalog';
+import { u, pic } from '../lib/url';
+
+interface Props { p: Product; opt?: boolean; eager?: boolean }
+const { p, opt = false, eager = false } = Astro.props;
+const meta = [p.size && `${p.size} см`, p.variants.length > 1 && `${p.variants.length} исполн.`, opt && `арт. ${p.sku}`].filter(Boolean).join(' · ');
+const Tag = opt ? 'div' : 'a';
+---
+<Tag class="product" href={opt ? undefined : u(p.url)} data-uid={p.uid}>
+  <div class="product__img">
+    <img src={pic(p.photos[0], 480)} alt={p.title} width="480" height="480" loading={eager ? 'eager' : 'lazy'} decoding="async"
+      data-zoom={opt ? pic(p.photos[0], 1000) : undefined} />
+  </div>
+  <div class="product__body">
+    <span class="product__name">{p.title}</span>
+    {meta && <span class="product__meta">{meta}</span>}
+    <span class="product__price">{opt ? (p.priceOpt ? `${priceText(p, true)} / шт.` : 'Цена в прайсе') : priceText(p)}</span>
+  </div>
+</Tag>

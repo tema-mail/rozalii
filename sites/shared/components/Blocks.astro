@@ -1,0 +1,49 @@
+---
+// Общие блоки: крошки (с разметкой BreadcrumbList делает страница), FAQ «01/ Вопрос» как у Тильды, зелёный блок заявки.
+import LeadForm from '../islands/LeadForm.tsx';
+import { u } from '../lib/url';
+
+interface Props {
+  crumbs?: { name: string; href: string }[];
+  faq?: [string, string][];
+  faqTitle?: string;
+  cta?: { title: string; text: string; kind?: 'order' | 'opt' | 'price' | 'service' | 'question'; button?: string; links?: [string, string][] };
+}
+const { crumbs, faq, faqTitle = 'Часто задаваемые вопросы', cta } = Astro.props;
+const n = (i: number) => String(i + 1).padStart(2, '0');
+---
+{crumbs && (
+  <nav class="crumbs" aria-label="Навигация">
+    {crumbs.map((c, i) => (i < crumbs.length - 1 ? <><a href={u(c.href)}>{c.name}</a> / </> : <span>{c.name}</span>))}
+  </nav>
+)}
+{faq && faq.length > 0 && (
+  <section class="section">
+    <div class="wrap faq">
+      <h2 class="center">{faqTitle}</h2>
+      {faq.map(([q, a], i) => (
+        <details>
+          <summary>{n(i)}/ {q}</summary>
+          <div class="faq__a" set:html={a} />
+        </details>
+      ))}
+    </div>
+  </section>
+)}
+{cta && (
+  <section class="section" id="zayavka">
+    <div class="wrap">
+      <div class="cta">
+        <div>
+          <h2>{cta.title}</h2>
+          <p>{cta.text}</p>
+          {cta.links && <div class="btns">{cta.links.map(([t, h], i) => <a class={i ? 'btn btn--white-ghost' : 'btn btn--white'} href={u(h)}>{t}</a>)}</div>}
+        </div>
+        <div class="cta__form">
+          <h3>Оставьте заявку</h3>
+          <LeadForm client:visible kind={cta.kind || 'question'} button={cta.button || 'Отправить заявку'} />
+        </div>
+      </div>
+    </div>
+  </section>
+)}

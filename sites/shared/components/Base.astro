@@ -1,0 +1,98 @@
+---
+// Шаблон страницы обоих сайтов: SEO-теги, разметка, шапка, подвал, таб-бар, согласие на cookie.
+// На стенде (PUBLIC_STAND=1) все страницы закрыты от поиска – правило «Бой или тест».
+import '@shared/styles/rozalii.css';
+import Header from './Header.astro';
+import Footer from './Footer.astro';
+import CookieConsent from '../islands/CookieConsent.tsx';
+import { u } from '../lib/url';
+
+interface Props {
+  title: string;
+  description: string;
+  h1?: string;
+  noindex?: boolean;
+  ld?: object[];
+  ogImage?: string;
+}
+const { title, description, noindex = false, ld = [], ogImage = '/img/s/hero-1600.webp' } = Astro.props;
+const kind = (import.meta.env.PUBLIC_KIND || 'retail') as 'retail' | 'opt';
+const stand = import.meta.env.PUBLIC_STAND === '1';
+const canonical = new URL(Astro.url.pathname, Astro.site).href;
+const robots = stand || noindex ? 'noindex, nofollow' : 'index, follow';
+const metrika = import.meta.env.PUBLIC_METRIKA_ID;
+---
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>{title}</title>
+  <meta name="description" content={description} />
+  <meta name="robots" content={robots} />
+  <link rel="canonical" href={canonical} />
+  <link rel="icon" href={u('/favicon.svg')} type="image/svg+xml" />
+  <meta property="og:type" content="website" />
+  <meta property="og:locale" content="ru_RU" />
+  <meta property="og:site_name" content={kind === 'opt' ? 'Розалии – опт' : 'Розалии'} />
+  <meta property="og:title" content={title} />
+  <meta property="og:description" content={description} />
+  <meta property="og:url" content={canonical} />
+  <meta property="og:image" content={new URL(ogImage, Astro.site).href} />
+  <meta name="theme-color" content="#f6f4ef" />
+  {ld.map((x) => <script type="application/ld+json" set:html={JSON.stringify(x)} />)}
+  {metrika && <meta name="rz-metrika" content={metrika} />}
+</head>
+<body data-kind={kind}>
+  <Header kind={kind} />
+  <main id="main">
+    <slot />
+  </main>
+  <Footer kind={kind} />
+  <CookieConsent client:idle />
+  <script>
+    import { captureSource } from '../lib/forms';
+    import { OPEN_EVENT, CONSENT_EVENT, readConsent } from '../lib/consent';
+    captureSource();
+    document.querySelectorAll('[data-cookie-open]').forEach((b) => b.addEventListener('click', () => dispatchEvent(new Event(OPEN_EVENT))));
+    // Яндекс Метрика – только в бою (PUBLIC_METRIKA_ID задаётся при боевой сборке) и только после согласия на аналитику.
+    const mid = document.querySelector<HTMLMetaElement>('meta[name=rz-metrika]')?.content;
+    const loadMetrika = () => {
+      if (!mid || (window as any).ym || !readConsent()?.metrika) return;
+      const w = window as any;
+      w.ym = w.ym || function (...a: unknown[]) { (w.ym.a = w.ym.a || []).push(a); };
+      w.ym.l = Date.now();
+      const sc = document.createElement('script'); sc.async = true; sc.src = 'https://mc.yandex.ru/metrika/tag.js'; document.head.append(sc);
+      w.ym(Number(mid), 'init', { clickmap: true, trackLinks: true, accurateTrackBounce: true, webvisor: true });
+    };
+    loadMetrika();
+    addEventListener(CONSENT_EVENT, loadMetrika);
+    // Шапка прячется при прокрутке вниз и возвращается при прокрутке вверх (правило владельца).
+    const top = document.querySelector('.top');
+    let last = scrollY;
+    addEventListener('scroll', () => {
+      const y = scrollY;
+      top?.classList.toggle('is-hidden', y > last && y > 160 && !document.querySelector('.nav.is-open'));
+      last = y;
+    }, { passive: true });
+    document.querySelectorAll('[data-burger]').forEach((b) => b.addEventListener('click', () => {
+      const nav = document.querySelector('.nav');
+      const open = !nav?.classList.contains('is-open');
+      nav?.classList.toggle('is-open', open);
+      b.setAttribute('aria-expanded', String(open));
+      document.body.style.overflow = open ? 'hidden' : '';
+    }));
+    // Фото – попапом с крестиком (правило владельца): любая картинка с data-zoom.
+    document.addEventListener('click', (e) => {
+      const img = (e.target as HTMLElement).closest('[data-zoom]') as HTMLImageElement | null;
+      if (!img) return;
+      const box = document.createElement('div');
+      box.className = 'lb';
+      box.innerHTML = `<button aria-label="Закрыть">×</button><img alt="">`;
+      (box.querySelector('img') as HTMLImageElement).src = img.dataset.zoom || img.src;
+      box.addEventListener('click', (ev) => { if (ev.target === box || (ev.target as HTMLElement).tagName === 'BUTTON') box.remove(); });
+      document.body.append(box);
+    });
+  </script>
+</body>
+</html>
