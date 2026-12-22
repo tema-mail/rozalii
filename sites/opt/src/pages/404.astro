@@ -1,0 +1,16 @@
+---
+// Не найдено (код 404 отдаёт Caddy handle_errors): в каталог и к прайсу.
+import Base from '@shared/components/Base.astro';
+import { O, SITE } from '@shared/lib/site';
+import { u } from '@shared/lib/url';
+---
+<Base title="Страница не найдена – Розалии, опт" description="Такой страницы нет на оптовом сайте Розалии." noindex>
+  <section class="section">
+    <div class="wrap" style="max-width:760px;text-align:center">
+      <h1>Страница не найдена</h1>
+      <p class="lead">Возможно, адрес изменился. Весь ассортимент – в оптовом каталоге, цены – по заявке.</p>
+      <div class="btns" style="justify-content:center;margin-top:26px"><a class="btn" href={u(O.catalog)}>Оптовый каталог</a><a class="btn btn--ghost" href={u(O.request)}>Запросить прайс</a></div>
+      <p style="margin-top:26px">Или позвоните: <a class="link" href={SITE.phone.href}>{SITE.phone.text}</a></p>
+    </div>
+  </section>
+</Base>

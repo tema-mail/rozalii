@@ -12,9 +12,8 @@ for f in dist.rglob('index.html'):
     path = '/' + str(f.parent.relative_to(dist)).replace('.', '').strip('/') + '/'
     path = '/' if path == '//' else path
     html = f.read_text(encoding='utf-8', errors='ignore')
-    (noindex if re.search(r'<meta name="robots" content="noindex', html) else built).add(path)
-if not built:  # стенд: noindex стоит на всём – служебные берём списком
-    built, noindex = noindex - {'/cart/', '/thank-you/'}, {'/cart/', '/thank-you/'}
+    # noindex самой страницы (Base: data-page-noindex) – служебная; noindex стенда на всём – страница считается открытой
+    (noindex if 'data-page-noindex="1"' in html else built).add(path)
 legal = {'/privacy-policy/', '/user-agreement/', '/personal-data-consent/', '/sitemap/'}
 miss = sorted(built - in_map - legal)
 dead = sorted(in_map - built - noindex)
