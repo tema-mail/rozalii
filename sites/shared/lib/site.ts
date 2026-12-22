@@ -105,7 +105,7 @@ export const RETAIL_MENU: MenuItem[] = [
   ] },
   { name: 'Услуги', href: R.services, sub: SERVICES.map((s) => ({ name: s.name, href: `${R.services}${s.slug}/` })) },
   { name: 'Доставка и оплата', href: R.delivery, sub: CITIES.map((c) => ({ name: c.name, href: `${R.delivery}${c.slug}/` })) },
-  { name: 'Статьи', href: R.blog },
+  // «Статьи» (R.blog) – вернуть в меню, когда выйдут статьи блога (этап статей, через главреда); пока ссылка вела бы в 404.
   { name: 'О компании', href: R.about },
   { name: 'Контакты', href: R.contacts },
 ];
