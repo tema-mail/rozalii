@@ -1,0 +1,19 @@
+{
+  "name": "rozalii-sites",
+  "type": "module",
+  "private": true,
+  "scripts": {
+    "dev:retail": "astro dev --root retail --port 4801",
+    "dev:opt": "astro dev --root opt --port 4802",
+    "build:retail": "astro build --root retail",
+    "build:opt": "astro build --root opt",
+    "build": "npm run build:retail && npm run build:opt",
+    "catalog": "python3 scripts/build-catalog.py"
+  },
+  "dependencies": {
+    "@astrojs/preact": "^6.0.6",
+    "astro": "^7.4.0",
+    "preact": "^10.29.8"
+  },
+  "allowScripts": { "esbuild": true, "sharp": true }
+}
